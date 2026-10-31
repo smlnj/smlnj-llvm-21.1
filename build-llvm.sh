@@ -39,6 +39,7 @@ usage() {
   echo "                       targets that are known to SML/NJ"
   echo "    -build-cfgc        build the cfgc (CFG compiler) tool."
   echo "    -debug             build a debug version of the LLVM libraries"
+  echo "    -asserts           build a release version with LLVM asserts enabled"
   echo "    -sanitize-address  sanitize addresses to check for memory bugs"
   echo "    -docs              build LLVM API documentation"
   echo "    -config            configure, but do not compile"
@@ -49,6 +50,7 @@ usage() {
 
 CONFIG_ONLY=no
 LLVM_BUILD_TYPE=Release
+LLVM_ENABLE_ASSERTIONS=OFF
 SANITIZE_ADDRESS=no
 NPROCS=2
 GENERATOR="make"
@@ -116,6 +118,9 @@ while [ "$#" != "0" ] ; do
     -debug)
       LLVM_BUILD_TYPE=Debug
       ;;
+    -asserts)
+      LLVM_ENABLE_ASSERTIONS=ON
+      ;;
     -sanitize-address)
       SANITIZE_ADDRESS=yes
       ;;
@@ -145,6 +150,8 @@ done
 
 if [ $LLVM_BUILD_TYPE = "Debug" ] ; then
   PRESET=smlnj-llvm-debug
+elif [ $LLVM_ENABLE_ASSERTIONS = "ON" ] ; then
+  PRESET=smlnj-llvm-release+asserts
 else
   PRESET=smlnj-llvm-release
 fi

@@ -116,7 +116,7 @@
         },
         {
             "name" : "smlnj-llvm-release+asserts",
-            "displayName" : "smlnj-llvm-release",
+            "displayName" : "smlnj-llvm-release+asserts",
             "inherits" : "smlnj-llvm-base",
             "cacheVariables" : {
                 "CMAKE_BUILD_TYPE" : "Release",
