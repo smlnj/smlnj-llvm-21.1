@@ -17,6 +17,7 @@
 #       -debug          -- build a debug release of LLVM (WARNING: debug releases take
 #                          much longer to build and are signficantly slower than the
 #                          default release builds)
+#       -asserts           build a release version with LLVM asserts enabled
 #       -sanitize-address
 #		        -- sanitize addresses to check for memory bugs
 #       -docs           -- build LLVM API documentation
