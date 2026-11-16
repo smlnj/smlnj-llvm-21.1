@@ -1,6 +1,6 @@
 /// \file heap2obj.cpp
 ///
-/// \copyright 2025 The Fellowship of SML/NJ (https://www.smlnj.org)
+/// \copyright 2025 The Fellowship of SML/NJ (https://smlnj.org)
 /// All rights reserved.
 ///
 /// \brief The implementation of the heap-to-object-file library.  This

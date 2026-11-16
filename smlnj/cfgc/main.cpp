@@ -1,6 +1,6 @@
 /// \file main.cpp
 ///
-/// \copyright 2024 The Fellowship of SML/NJ (https://www.smlnj.org)
+/// \copyright 2024 The Fellowship of SML/NJ (https://smlnj.org)
 /// All rights reserved.
 ///
 /// \brief Main test driver for the code generator

@@ -1,6 +1,6 @@
 /// \file main.cpp
 ///
-/// \copyright 2024 The Fellowship of SML/NJ (https://www.smlnj.org)
+/// \copyright 2024 The Fellowship of SML/NJ (https://smlnj.org)
 /// All rights reserved.
 ///
 /// \brief The heap2obj tool converts a SML/NJ heap-image file to a host

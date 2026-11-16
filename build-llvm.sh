@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# COPYRIGHT (c) 2024 The Fellowship of SML/NJ (https://www.smlnj.org)
+# COPYRIGHT (c) 2024 The Fellowship of SML/NJ (https://smlnj.org)
 # All rights reserved.
 #
 # This script handles building the LLVM code generator library as part

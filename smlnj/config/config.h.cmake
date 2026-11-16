@@ -1,6 +1,6 @@
 /*! \file config.h
  **
- ** \copyright 2024 The Fellowship of SML/NJ (https://www.smlnj.org)
+ ** \copyright 2024 The Fellowship of SML/NJ (https://smlnj.org)
  ** All rights reserved.
  **
  ** \brief Configuration parameters as determined by CMake.  This file is

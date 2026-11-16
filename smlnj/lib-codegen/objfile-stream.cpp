@@ -1,6 +1,6 @@
 /// \file objfile-stream.cpp
 ///
-/// \copyright 2024 The Fellowship of SML/NJ (https://www.smlnj.org)
+/// \copyright 2024 The Fellowship of SML/NJ (https://smlnj.org)
 /// All rights reserved.
 ///
 /// \brief This file defines a subclass of llvm::raw_pwrite_stream
