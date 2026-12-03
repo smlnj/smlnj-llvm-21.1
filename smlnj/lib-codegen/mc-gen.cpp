@@ -30,6 +30,7 @@
 #include "llvm/Support/SmallVectorMemoryBuffer.h"
 #include "llvm/TargetParser/Host.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/Support/CommandLine.h"
 
 #include <iostream>
 
@@ -39,6 +40,22 @@ namespace cfgcg {
 MCGen::MCGen (TargetInfo const *info)
   : _tgtInfo(info), _tgtMachine(nullptr), _mam(), _fam(), _pb(nullptr)
 {
+  // The AArch64 code generator runs SimplifyCFG with ConvertSwitchToLookupTable
+  // enabled after expanding atomic operations (AArch64PassConfig::addIRPasses,
+  // controlled by the "aarch64-enable-atomic-cfg-tidy" option).  That pass turns
+  // a switch that installs different continuations into a lookup table of code
+  // addresses, whose entries get absolute relocations (ARM64_RELOC_UNSIGNED);
+  // they are wrong once the code object is moved (see the comment about our own
+  // SimplifyCFG pass below), and calling through them crashes.  SML code has no
+  // atomic operations to tidy, so we turn the pass off.
+    {
+        auto &opts = llvm::cl::getRegisteredOptions();
+        auto it = opts.find("aarch64-enable-atomic-cfg-tidy");
+        if (it != opts.end()) {
+            static_cast<llvm::cl::opt<bool> *>(it->second)->setValue(false);
+        }
+    }
+
   // get the LLVM target triple
     llvm::Triple triple = info->getTriple();
 
