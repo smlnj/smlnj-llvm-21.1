@@ -11,6 +11,7 @@
 
 #include "cfg.hpp"
 #include "target-info.hpp"
+#include "llvm/IR/Value.h"
 
 namespace CFG {
 
@@ -116,6 +117,12 @@ namespace CFG {
 	return cxt->setInvarianteLoadMD (cxt->createLoad (cxt->mlValueTy, adr));
 
     } // SELECT::codegen
+
+    llvm::Value *UNDEF::codegen (smlnj::cfgcg::Context *cxt)
+    {
+        return llvm::UndefValue::get(this->_v0->codegen(cxt));
+
+    } // UNDEF::codegen
 
   /***** code generation for the `stm` type *****/
 

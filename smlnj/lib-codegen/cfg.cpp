@@ -473,6 +473,11 @@ namespace CFG {
                 auto farg = exp::read(is);
                 return SELECT::make(fidx, farg);
             }
+          case _con_UNDEF:
+            {
+                auto f0 = ty::read(is);
+                return UNDEF::make(f0);
+            }
           default:
             is.invalidTag(static_cast<unsigned int>(tag), "exp");
         }
@@ -498,6 +503,10 @@ namespace CFG {
     SELECT::~SELECT ()
     {
         delete this->_v_arg;
+    }
+    UNDEF::~UNDEF ()
+    {
+        delete this->_v0;
     }
     // exp_seq pickler suppressed
     std::vector<exp *> read_exp_seq (asdl::instream & is)

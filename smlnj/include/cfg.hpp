@@ -1542,7 +1542,8 @@ namespace CFG {
             _con_NUM,
             _con_LOOKER,
             _con_PURE,
-            _con_SELECT
+            _con_SELECT,
+            _con_UNDEF
         };
         exp (_tag_t tag)
           : _tag(tag)
@@ -1728,6 +1729,30 @@ namespace CFG {
       private:
         int _v_idx;
         exp * _v_arg;
+    };
+    class UNDEF : public exp {
+      public:
+        UNDEF (ty * p0)
+          : exp(exp::_con_UNDEF), _v0(p0)
+        { }
+        ~UNDEF ();
+        static UNDEF * make (ty * p0)
+        {
+            return new UNDEF(p0);
+        }
+        // pickler method suppressed
+        ty * get_0 () const
+        {
+            return this->_v0;
+        }
+        void set_0 (ty * v)
+        {
+            this->_v0 = v;
+        }
+        llvm::Value *codegen (smlnj::cfgcg::Context *cxt);
+
+      private:
+        ty * _v0;
     };
     // exp_seq pickler suppressed
     std::vector<exp *> read_exp_seq (asdl::instream & is);
