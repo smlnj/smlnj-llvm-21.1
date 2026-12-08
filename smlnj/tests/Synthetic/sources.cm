@@ -12,6 +12,7 @@ Library
   structure Ex0		(* id function w/o linking code *)
   structure Ex1		(* id function *)
   structure Ex2		(* list rev *)
+  structure Nest2	(* list rev (with nested blocks) *)
   structure Ex3		(* floating-point madd *)
   structure Ex4		(* Int64 factorial *)
   structure Ex5		(* try wrapper *)
@@ -37,6 +38,7 @@ is
   ex00.sml
   ex01.sml
   ex02.sml
+  nest02.sml
   ex03.sml
   ex04.sml
   ex05.sml

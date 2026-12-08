@@ -218,9 +218,11 @@ void Context::endCluster ()
 {
 } // Context::endCluster
 
-void Context::beginFrag ()
+void Context::beginFrag (bool nested)
 {
-    this->_vMap.clear();
+    if (! nested) {
+        this->_vMap.clear();
+    }
 
 } // Context::beginFrag
 

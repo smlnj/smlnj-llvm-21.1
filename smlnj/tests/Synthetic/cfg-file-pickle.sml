@@ -8,7 +8,7 @@ structure LambdaVarFilePickle : LAMBDA_VAR_PICKLE
   where type outstream = ASDLFilePickle.outstream = struct
     type instream = ASDLFilePickle.instream
     type outstream = ASDLFilePickle.outstream
-
+    
     val read_lvar = LambdaVarPickle.read_lvar ASDLFilePickle.input1
     val write_lvar = LambdaVarPickle.write_lvar ASDLFilePickle.output1
   end
@@ -687,7 +687,15 @@ structure CFGFilePickle : CFGPICKLE
                 CFG.SELECT {idx = idx, arg = arg}
               end
             | _ => raise ASDL.DecodeError)
-    fun read_stm (inS : instream) = (case ASDLFilePickle.readTag8 inS
+    fun read_frag (inS : instream) = let
+          val kind = read_frag_kind inS
+          val lab = LambdaVarFilePickle.read_lvar inS
+          val params = readSeq read_param inS
+          val body = read_stm inS
+          in
+            CFG.Frag {kind = kind, lab = lab, params = params, body = body}
+          end
+    and read_stm (inS : instream) = (case ASDLFilePickle.readTag8 inS
            of 0w1 => let
               val x0 = read_exp inS
               val x1 = read_param inS
@@ -781,15 +789,13 @@ structure CFGFilePickle : CFGPICKLE
                     live = live,
                     k = k}
               end
+            | 0w12 => let
+              val x0 = readSeq read_frag inS
+              val x1 = read_stm inS
+              in
+                CFG.BLOCKS (x0, x1)
+              end
             | _ => raise ASDL.DecodeError)
-    fun read_frag (inS : instream) = let
-          val kind = read_frag_kind inS
-          val lab = LambdaVarFilePickle.read_lvar inS
-          val params = readSeq read_param inS
-          val body = read_stm inS
-          in
-            CFG.Frag {kind = kind, lab = lab, params = params, body = body}
-          end
     fun read_cluster (inS : instream) = let
           val attrs = read_attrs inS
           val frags = readSeq read_frag inS
@@ -856,7 +862,15 @@ structure CFGFilePickle : CFGPICKLE
               ASDLFilePickle.writeTag8 (outS, 0w6);
               ASDLFilePickle.writeInt (outS, idx);
               write_exp (outS, arg)))
-    fun write_stm (outS : outstream, obj) = (case obj
+    fun write_frag (outS : outstream, obj) = let
+          val CFG.Frag{kind, lab, params, body} = obj
+          in
+            write_frag_kind (outS, kind);
+            LambdaVarFilePickle.write_lvar (outS, lab);
+            writeSeq write_param (outS, params);
+            write_stm (outS, body)
+          end
+    and write_stm (outS : outstream, obj) = (case obj
            of CFG.LET(x0, x1, x2) => (
               ASDLFilePickle.writeTag8 (outS, 0w1);
               write_exp (outS, x0);
@@ -918,15 +932,11 @@ structure CFGFilePickle : CFGPICKLE
               writeSeq write_exp (outS, args);
               writeSeq write_param (outS, results);
               writeSeq write_param (outS, live);
-              write_stm (outS, k)))
-    fun write_frag (outS : outstream, obj) = let
-          val CFG.Frag{kind, lab, params, body} = obj
-          in
-            write_frag_kind (outS, kind);
-            LambdaVarFilePickle.write_lvar (outS, lab);
-            writeSeq write_param (outS, params);
-            write_stm (outS, body)
-          end
+              write_stm (outS, k))
+            | CFG.BLOCKS(x0, x1) => (
+              ASDLFilePickle.writeTag8 (outS, 0w12);
+              writeSeq write_frag (outS, x0);
+              write_stm (outS, x1)))
     fun write_cluster (outS : outstream, obj) = let
           val CFG.Cluster{attrs, frags} = obj
           in

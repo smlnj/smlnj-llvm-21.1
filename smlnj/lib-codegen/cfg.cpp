@@ -614,6 +614,12 @@ namespace CFG {
                 return RCC::make(freentrant, flinkage, fproto, fcfn, fargs, fresults,
                     flive, fk);
             }
+          case _con_BLOCKS:
+            {
+                auto f0 = read_frag_seq(is);
+                auto f1 = stm::read(is);
+                return BLOCKS::make(f0, f1);
+            }
           default:
             is.invalidTag(static_cast<unsigned int>(tag), "stm");
         }
@@ -713,6 +719,13 @@ namespace CFG {
             delete item;
         }
         delete this->_v_k;
+    }
+    BLOCKS::~BLOCKS ()
+    {
+        for (auto item : this->_v0) {
+            delete item;
+        }
+        delete this->_v1;
     }
     // stm_seq pickler suppressed
     std::vector<stm *> read_stm_seq (asdl::instream & is)

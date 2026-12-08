@@ -1,6 +1,6 @@
 (* cfg.sml
  *
- * COPYRIGHT (c) 2025 The Fellowship of SML/NJ (https://smlnj.org)
+ * COPYRIGHT (c) 2026 The Fellowship of SML/NJ (https://smlnj.org)
  * All rights reserved.
  *
  * CFG IR for SML/NJ code generation.
@@ -136,7 +136,24 @@ structure CFG =
       | PURE of {oper : CFG_Prim.pure, args : exp list}
       | SELECT of {idx : int, arg : exp}
 
-    datatype stm
+  (* the different kinds of fragments *)
+    datatype frag_kind
+      = STD_FUN				(* entry fragment for escaping function *)
+      | STD_CONT			(* entry fragment for escaping continuation *)
+      | KNOWN_FUN			(* entry fragment for known function (introduced
+					 * during clustering)
+					 *)
+      | INTERNAL			(* internal to a cluster *)
+
+  (* an extended basic block *)
+    datatype frag = Frag of {
+	kind : frag_kind,		(* the fragment's kind *)
+	lab : LambdaVar.lvar,		(* the fragment's label *)
+	params : param list,		(* the parameters (with types) *)
+	body : stm			(* the fragment's body *)
+      }
+
+    and stm
       = LET of exp * param * stm
       | ALLOC of CFG_Prim.alloc * exp list * LambdaVar.lvar * stm
       | APPLY of exp * exp list * ty list
@@ -159,23 +176,7 @@ structure CFG =
 					 *)
 	    k : stm			(* the continuation *)
 	  }
-
-  (* the different kinds of fragments *)
-    datatype frag_kind
-      = STD_FUN				(* entry fragment for escaping function *)
-      | STD_CONT			(* entry fragment for escaping continuation *)
-      | KNOWN_FUN			(* entry fragment for known function (introduced
-					 * during clustering)
-					 *)
-      | INTERNAL			(* internal to a cluster *)
-
-  (* an extended basic block *)
-    datatype frag = Frag of {
-	kind : frag_kind,		(* the fragment's kind *)
-	lab : LambdaVar.lvar,		(* the fragment's label *)
-	params : param list,		(* the parameters (with types) *)
-	body : stm			(* the fragment's body *)
-      }
+      | BLOCKS of frag list * stm       (* nested blocks *)
 
   (* per-cluster attributes *)
     type attrs = {

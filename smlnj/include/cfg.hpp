@@ -1791,7 +1791,8 @@ namespace CFG {
             _con_ARITH,
             _con_SETTER,
             _con_CALLGC,
-            _con_RCC
+            _con_RCC,
+            _con_BLOCKS
         };
         stm (_tag_t tag)
           : _tag(tag)
@@ -2351,6 +2352,41 @@ namespace CFG {
         std::vector<param *> _v_live;
         stm * _v_k;
     };
+    class BLOCKS : public stm {
+      public:
+        BLOCKS (std::vector<frag *> const & p0, stm * p1)
+          : stm(stm::_con_BLOCKS), _v0(p0), _v1(p1)
+        { }
+        ~BLOCKS ();
+        static BLOCKS * make (std::vector<frag *> const & p0, stm * p1)
+        {
+            return new BLOCKS(p0, p1);
+        }
+        // pickler method suppressed
+        std::vector<frag *> get_0 () const
+        {
+            return this->_v0;
+        }
+        void set_0 (std::vector<frag *> const & v)
+        {
+            this->_v0 = v;
+        }
+        stm * get_1 () const
+        {
+            return this->_v1;
+        }
+        void set_1 (stm * v)
+        {
+            this->_v1 = v;
+        }
+        void init (smlnj::cfgcg::Context *cxt, bool blkEntry);
+        void codegen (smlnj::cfgcg::Context *cxt);
+
+
+      private:
+        std::vector<frag *> _v0;
+        stm * _v1;
+    };
     // stm_seq pickler suppressed
     std::vector<stm *> read_stm_seq (asdl::instream & is);
     enum class frag_kind {STD_FUN = 1, STD_CONT, KNOWN_FUN, INTERNAL};
@@ -2401,7 +2437,7 @@ namespace CFG {
             this->_v_body = v;
         }
         void init (smlnj::cfgcg::Context *cxt);
-        void codegen (smlnj::cfgcg::Context *cxt, cluster *cluster);
+        void codegen (smlnj::cfgcg::Context *cxt, cluster *cluster, bool nested);
         llvm::BasicBlock *bb() const { return this->_v_body->bb(); }
         llvm::Type *paramTy (int i) const { return this->_phiNodes[i]->getType(); }
         void addIncoming (int i, llvm::Value *v, llvm::BasicBlock *bblk)

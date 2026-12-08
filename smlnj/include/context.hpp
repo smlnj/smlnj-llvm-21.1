@@ -108,7 +108,8 @@ class Context : public llvm::LLVMContext {
     void endCluster ();
 
     /// initialize the code buffer for a new fragment
-    void beginFrag ();
+    /// \param nested  `true` when this is a nested fragment
+    void beginFrag (bool nested);
 
     /// get the IR builder
     llvm::IRBuilder<> & build () { return this->_builder; }

@@ -20,6 +20,7 @@ structure Dump : sig
 	    ("ex00.pkl", Ex0.cu),
 	    ("ex01.pkl", Ex1.cu),
 	    ("ex02.pkl", Ex2.cu),
+	    ("nest02.pkl", Nest2.cu),
 	    ("ex03.pkl", Ex3.cu),
 	    ("ex04.pkl", Ex4.cu),
 	    ("ex05.pkl", Ex5.cu),

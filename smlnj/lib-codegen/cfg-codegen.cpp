@@ -445,20 +445,34 @@ namespace CFG {
 
     } // RCC::codegen
 
+    void BLOCKS::codegen (smlnj::cfgcg::Context *cxt)
+    {
+        // first we generate the code for the statement
+        this->_v1->codegen (cxt);
+
+        // then generate the fragments
+        for (auto it : this->_v0) {
+            it->codegen (cxt, nullptr, true);
+        }
+
+    } // BLOCKS::codegen
+
 
   /***** code generation for the `frag` type *****/
 
-    void frag::codegen (smlnj::cfgcg::Context *cxt, cluster *cluster)
+    void frag::codegen (smlnj::cfgcg::Context *cxt, cluster *cluster, bool nested)
     {
-	cxt->beginFrag ();
-
-	cxt->setInsertPoint (this->_v_body->bb());
-
-	if (cluster != nullptr) {
+        if (cluster != nullptr) {
+            // this fragment is the entry frag
+            cxt->beginFrag (false);
+	    cxt->setInsertPoint (this->_v_body->bb());
 	    cxt->setupStdEntry (cluster->get_attrs(), this);
-	} else {
+        } else {
+            // an internal fragment
+            cxt->beginFrag (nested);
+            cxt->setInsertPoint (this->_v_body->bb());
 	    cxt->setupFragEntry (this, this->_phiNodes);
-	}
+        }
 
       // generate code for the fragment
 	this->_v_body->codegen (cxt);
@@ -478,9 +492,9 @@ namespace CFG {
 	}
 
       // generate code for the cluster
-	this->_v_frags[0]->codegen (cxt, this);
+	this->_v_frags[0]->codegen (cxt, this, false);
 	for (int i = 1;  i < this->_v_frags.size();  ++i) {
-	    this->_v_frags[i]->codegen (cxt, nullptr);
+	    this->_v_frags[i]->codegen (cxt, nullptr, false);
 	}
 
 	cxt->endCluster ();

@@ -119,6 +119,19 @@ namespace CFG {
 
     } // RCC::init
 
+    void BLOCKS::init (smlnj::cfgcg::Context *cxt, bool blkEntry)
+    {
+	this->_initBB (cxt, blkEntry);
+
+        for (auto it : this->_v0) {
+            it->init (cxt);
+        }
+
+      // continue initialization
+	this->_v1->init (cxt, false);
+
+    } // BLOCKS::init
+
 
   /***** initialization for the `frag` type *****/
 
