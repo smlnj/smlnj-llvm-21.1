@@ -10,6 +10,7 @@
 ///
 
 #include "cfg.hpp"
+#include "context.hpp"
 #include "target-info.hpp"
 #include "llvm/IR/Value.h"
 
@@ -452,6 +453,11 @@ namespace CFG {
 
     } // RCC::codegen
 
+    void UNREACHABLE::codegen (smlnj::cfgcg::Context *cxt)
+    {
+	cxt->build().CreateUnreachable();
+
+    }
 
   /***** code generation for the `frag` type *****/
 

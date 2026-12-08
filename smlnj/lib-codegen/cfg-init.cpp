@@ -119,6 +119,10 @@ namespace CFG {
 
     } // RCC::init
 
+    void UNREACHABLE::init (smlnj::cfgcg::Context *cxt, bool blkEntry)
+    {
+	this->_initBB (cxt, blkEntry);
+    }
 
   /***** initialization for the `frag` type *****/
 
@@ -155,7 +159,6 @@ namespace CFG {
 	}
 
     }
-
 
   /***** initialization for the `cluster` type *****/
 

@@ -1816,7 +1816,8 @@ namespace CFG {
             _con_ARITH,
             _con_SETTER,
             _con_CALLGC,
-            _con_RCC
+            _con_RCC,
+            _con_UNREACHABLE
         };
         stm (_tag_t tag)
           : _tag(tag)
@@ -2375,6 +2376,20 @@ namespace CFG {
         std::vector<param *> _v_results;
         std::vector<param *> _v_live;
         stm * _v_k;
+    };
+    struct UNREACHABLE : public stm {
+        UNREACHABLE ()
+          : stm(stm::_con_UNREACHABLE)
+        { }
+        ~UNREACHABLE ();
+        static UNREACHABLE * make ()
+        {
+            return new UNREACHABLE;
+        }
+        // pickler method suppressed
+        void init (smlnj::cfgcg::Context *cxt, bool blkEntry);
+        void codegen (smlnj::cfgcg::Context *cxt);
+
     };
     // stm_seq pickler suppressed
     std::vector<stm *> read_stm_seq (asdl::instream & is);

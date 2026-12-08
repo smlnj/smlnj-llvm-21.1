@@ -623,6 +623,8 @@ namespace CFG {
                 return RCC::make(freentrant, flinkage, fproto, fcfn, fargs, fresults,
                     flive, fk);
             }
+          case _con_UNREACHABLE:
+            return UNREACHABLE::make();
           default:
             is.invalidTag(static_cast<unsigned int>(tag), "stm");
         }
@@ -723,6 +725,7 @@ namespace CFG {
         }
         delete this->_v_k;
     }
+    UNREACHABLE::~UNREACHABLE () { }
     // stm_seq pickler suppressed
     std::vector<stm *> read_stm_seq (asdl::instream & is)
     {
